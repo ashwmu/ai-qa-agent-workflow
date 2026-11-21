@@ -76,6 +76,8 @@ Three layers, with a one-way dependency: **tests → pages → locators**, plus 
 3. Create cases in AIO only for missing coverage, with status "AI Draft", linked to the story:
    for each AC a positive, a negative and an edge case where they make sense. Titles start
    with the story key and AC number: "DEMO-X AC n: ..." (e.g. "DEMO-6 AC 1: ...").
+   If a negative or edge case would assert behavior the AC doesn't state, make it an "S-n"
+   suggestion instead.
 4. Add missing scenarios as separate "AI Draft" cases titled with the story key and
    suggestion number: "DEMO-X S-n: ..." (e.g. "DEMO-6 S-1: ..."), tagged "qa-suggested".
    Never present them as ACs. Comment them on the Jira story; never edit the story.

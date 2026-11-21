@@ -16,10 +16,13 @@ Input: a Jira story key in space DEMO (e.g. DEMO-5). If none is given, ask for i
    missing (draft cases), possibly outdated (report it; don't change it).
 3. For missing coverage, create cases in AIO with status "AI Draft", linked to the story:
    for each AC a positive, a negative and an edge case where they make sense. Titles start
-   with the story key and AC number: "DEMO-X AC n: ..." (e.g. "DEMO-6 AC 1: ..."); tag "ai-draft". Include
-   preconditions, steps, and expected results that can be checked (URL, text, count).
-   Set Automation status at creation: "To Be Automated" for checks Playwright can verify;
-   "Manual" with a one-line reason in the description otherwise.
+   with the story key and AC number: "DEMO-X AC n: ..." (e.g. "DEMO-6 AC 1: ..."); tag
+   "ai-draft". Include preconditions, steps, and expected results that can be checked
+   (URL, text, count). Set Automation status at creation: "To Be Automated" for checks
+   Playwright can verify; "Manual" with a one-line reason in the description otherwise.
+   If a negative or edge case would assert behavior the AC doesn't state (e.g. case
+   sensitivity, trimming spaces, length limits), draft it as an "S-n" suggestion instead
+   and list it under "needs confirmation".
 4. Add scenarios missing from the story as separate "AI Draft" cases titled with the story
    key and suggestion number: "DEMO-X S-n: ..." (e.g. "DEMO-6 S-1: ..."), tagged "ai-draft" and "qa-suggested",
    each with a one-line reason in the description. Set their Automation status the same
