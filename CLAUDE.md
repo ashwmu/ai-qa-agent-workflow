@@ -74,17 +74,18 @@ Three layers, with a one-way dependency: **tests → pages → locators**, plus 
 2. Search AIO for cases linked to the story. Sort each AC into: covered (leave it),
    missing (draft a case), or possibly outdated (report it; don't change it).
 3. Create cases in AIO only for missing coverage, with status "AI Draft", linked to the story:
-   for each AC a positive, a negative and an edge case where they make sense, titles starting
-   "AC n:".
-4. Add missing scenarios as separate "AI Draft" cases titled "S-n: ..." and tagged
-   "qa-suggested". Never present them as ACs. Comment them on the Jira story; never edit the
-   story.
+   for each AC a positive, a negative and an edge case where they make sense. Titles start
+   with the story key and AC number: "DEMO-X AC n: ..." (e.g. "DEMO-6 AC 1: ...").
+4. Add missing scenarios as separate "AI Draft" cases titled with the story key and
+   suggestion number: "DEMO-X S-n: ..." (e.g. "DEMO-6 S-1: ..."), tagged "qa-suggested".
+   Never present them as ACs. Comment them on the Jira story; never edit the story.
 5. Tag every case you create "ai-draft". Report what was covered, created and possibly
    outdated, then stop for review.
 6. Automate only cases a person has set to "Published" in AIO; stop if there are none.
 7. Confirm selectors and behavior on the live site with the Playwright MCP server.
 8. Work on a branch `qa-test/DEMO-X-<short-name>`; run new tests 3 times with `--count=3`.
 9. Open a pull request titled `DEMO-X: <summary>`, then comment its link on the Jira story.
+
 
 ## MCP servers (`.mcp.json`)
 
