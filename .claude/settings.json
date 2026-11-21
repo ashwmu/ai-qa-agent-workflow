@@ -1,0 +1,57 @@
+{
+    "permissions": {
+      "allow": [
+        "mcp__playwright",
+        "mcp__atlassian__atlassianUserInfo",
+        "mcp__atlassian__discover",
+        "mcp__atlassian__executeRead",
+        "mcp__atlassian__getAccessibleAtlassianResources",
+        "mcp__atlassian__getJiraIssue",
+        "mcp__atlassian__listJiraIssueComments",
+        "mcp__atlassian__search",
+        "mcp__atlassian__searchJiraIssuesUsingJql",
+        "mcp__aio__get_folder_hierarchy",
+        "mcp__aio__get_project",
+        "mcp__aio__get_tags",
+        "mcp__aio__get_test_case",
+        "mcp__aio__get_test_case_schema",
+        "mcp__aio__get_test_case_versions",
+        "mcp__aio__search_test_cases",
+        "mcp__aio__create_test_case",
+        "Bash(python -m pytest:*)",
+        "Bash(git status)",
+        "Bash(git diff:*)",
+        "Bash(git log:*)",
+        "Bash(git add:*)",
+        "Bash(git commit:*)",
+        "Bash(git checkout -b qa-test/:*)",
+        "Bash(git push -u origin qa-test/:*)",
+        "Bash(gh pr create:*)"
+      ],
+      "ask": [
+        "mcp__atlassian__addOrEditJiraIssueComment",
+        "mcp__aio__create_folder"
+      ],
+      "deny": [
+        "mcp__atlassian__editJiraIssue",
+        "mcp__atlassian__transitionJiraIssue",
+        "mcp__atlassian__createJiraIssue",
+        "mcp__atlassian__executeWrite",
+        "mcp__atlassian__executeDestructive",
+        "mcp__atlassian__addGraphContext",
+        "mcp__atlassian__createConfluenceContent",
+        "mcp__atlassian__updateConfluenceContent",
+        "mcp__aio__update_test_case",
+        "mcp__aio__update_folder",
+        "Bash(git push)",
+        "Bash(git push origin main:*)",
+        "Bash(git push origin HEAD:*)",
+        "Bash(git push --force:*)",
+        "Bash(git push -f:*)",
+        "Bash(git merge:*)",
+        "Bash(git reset --hard:*)",
+        "Bash(gh pr merge:*)",
+        "Read(./.env)"
+      ]
+    }
+  }
