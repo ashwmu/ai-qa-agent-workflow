@@ -37,7 +37,6 @@ Three layers, with a one-way dependency: **tests → pages → locators**, plus 
 - `framework/pages/`: one page-object class per screen. `__init__` takes the pytest-playwright
   `page` fixture and creates Locators; methods are user actions and **never assert**.
 - `framework/data/`: reusable test data (users, password).
-- `tests/web/`: tests only, one file per feature.
 - `conftest.py` (repo root): adds the `--story` option. It must stay at the root, or the option
   won't register. Untagged tests are deselected whenever `--story` is used.
 - `tests/web/<feature>/`: tests grouped by feature (login, cart, checkout), one file per
