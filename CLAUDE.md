@@ -1,47 +1,115 @@
-# ai-agent-qa-demo
+# CLAUDE.md — ai-agent-qa-demo
 
-Playwright + Pytest tests for https://www.saucedemo.com, generated from Jira stories in space DEMO
-(site: test-qa-demo.atlassian.net).
+An AI agent turns Jira stories into reviewed test cases in AIO Tests and Playwright tests,
+with human review and CI guardrails.
+- System under test: https://www.saucedemo.com (public demo store)
+- Stories: Jira space DEMO on test-qa-demo.atlassian.net (keys like DEMO-4)
+- Test cases: AIO Tests, linked to the Jira stories (the place of record for test cases)
 
-## Layout
-- framework/locators/  one file per screen; ALL selectors live here
-- framework/pages/     page objects (one class per screen); actions only, no assertions
-- framework/data/      test users and data
-- tests/web/           tests only; one file per feature
-- test-cases/          markdown test cases, one file per Jira story (DEMO-X.md)
-- conftest.py          repo root; adds the --story option
+## Setup
+
+Python with pytest + pytest-playwright (sync API), in the `.venv` virtualenv.
+
+```bash
+source .venv/bin/activate
+pip install -r requirements.txt && playwright install chromium   # fresh setup
+```
+
+`pytest.ini` sets `base_url = https://www.saucedemo.com`, sets `pythonpath = .` (so
+`from framework...` imports work), and registers the `story` and `case` markers. New markers
+must be registered there too.
 
 ## How to run
-- All tests: python -m pytest -v
-- One story: python -m pytest --story DEMO-X -v
-- One file: python -m pytest tests/web/test_login.py -v
-- Flaky check: python -m pytest --count=3 -v
+
+```bash
+python -m pytest -v                                    # all tests
+python -m pytest --story DEMO-X -v                     # one story (repeat --story for several)
+python -m pytest tests/web/test_login.py::test_wrong_password_shows_error -v   # one test
+python -m pytest --story DEMO-X --count=3 -v           # flaky check (pytest-repeat)
+python -m pytest -v --headed --slowmo 500              # watch the browser
+```
+
+## Layout and architecture
+
+Three layers, with a one-way dependency: **tests → pages → locators**, plus shared data.
+
+- `framework/locators/`: one file per screen; selector string constants only. ALL selectors live here.
+- `framework/pages/`: one page-object class per screen. `__init__` takes the pytest-playwright
+  `page` fixture and creates Locators; methods are user actions and **never assert**.
+- `framework/data/`: reusable test data (users, password).
+- `tests/web/`: tests only, one file per feature.
+- `conftest.py` (repo root): adds the `--story` option. It must stay at the root, or the option
+  won't register. Untagged tests are deselected whenever `--story` is used.
 
 ## Rules for tests
-- Use page objects; never put selectors or page.locator/fill/click in tests.
-- Add new selectors to framework/locators/; prefer [data-test='...'] attributes.
-- In page objects, create Locators in __init__, then call .fill()/.click() on them.
+
+- Use page objects; never put selectors or `page.locator/fill/click` in tests.
+- Add new selectors to `framework/locators/`; prefer `[data-test='...']` attributes.
+- In page objects, create Locators in `__init__`, then call `.fill()`/`.click()` on them.
+- Navigate with relative paths (`page.goto("/")`); never hard-code the host.
+- Assert with Playwright's auto-waiting `expect(...)`, never bare `assert`.
 - Every test asserts a real outcome (URL, title, text, badge count, error message), not just "no error".
-- Tag each test with its story: @pytest.mark.story("DEMO-X").
-- Every test file starts with a docstring naming the Jira story and the acceptance
-  criteria (ACs) it covers, numbered as in the story's "Acceptance criteria" list.
-  List uncovered ACs too.
-- Every test has a docstring starting with its AC number, e.g. "AC 2: ...".
-  See tests/web/test_login.py for the format.
-- Use Arrange / Act / Assert comments.
-- Cover each acceptance criterion: positive path, negative path, one edge case.
+- saucedemo errors start with "Epic sadface:", so check error text with `to_contain_text`.
+- Reusable data comes from `framework/data/`; values under test (e.g. a wrong password) stay inline.
 - Reuse existing page objects, methods and test users before adding new ones.
 - Add docstrings to new page objects and methods.
+- Use Arrange / Act / Assert comments.
+
+## Story traceability
+
+- Tag every test with its story and its AIO case: `@pytest.mark.story("DEMO-X")` and
+  `@pytest.mark.case("<AIO case key>")`. Every automated test maps to exactly one approved AIO case.
+- Every test file starts with a docstring naming the Jira story and listing every acceptance
+  criterion (AC) from the story, numbered exactly as in Jira, each marked "covered" or
+  "not covered yet" (no test in tests/ checks it). AC numbers come only from the Jira story.
+- In the same docstring, list suggestions approved as extra QA tests (not added to the story)
+  under "Suggested by QA (not in story)", numbered S-1, S-2...
+- Every test has a docstring starting with its AC or suggestion number, e.g. "AC 2: ..." or "S-1: ...".
+- See `tests/web/test_login.py` for the format.
+
+## Workflow for a new story
+
+1. Read the story and its acceptance criteria from Jira.
+2. Search AIO for cases already linked to the story. Sort each AC into: covered (leave it),
+   missing (draft a case), or possibly outdated (report it; don't change it).
+3. Create draft cases in AIO only for missing coverage, linked to the story: for each AC, a
+   positive, a negative and an edge case where they make sense, titles starting "AC n:".
+4. Add missing scenarios as separate draft cases titled "S-n: ..." and tagged "qa-suggested".
+   Never present them as ACs. Comment the suggestions on the Jira story; never edit the story.
+5. Tag every case you create "ai-draft". Report what was covered, created and possibly
+   outdated, then stop for review.
+6. Automate only cases a person has approved in AIO; stop if there are none.
+7. Confirm selectors and behavior on the live site with the Playwright MCP server.
+8. Work on a branch `qa-test/DEMO-X-<short-name>`; run new tests 3 times with `--count=3`.
+9. Open a pull request titled `DEMO-X: <summary>`, then comment its link on the Jira story.
+
+## MCP servers (`.mcp.json`)
+
+- **atlassian**: read Jira stories and acceptance criteria; add comments.
+- **aio**: search, read and create test cases in AIO Tests.
+- **playwright**: check real `data-test` selectors on the live site before writing locators.
+  Its output goes to `.playwright-mcp/` (gitignored).
 
 ## Jira rules
+
 - Read stories and add comments only.
 - Never edit summaries, descriptions or acceptance criteria.
 - Never change status, assignee or priority; never delete.
 
+## AIO rules
+
+- Search before creating; never create duplicate cases.
+- Create cases as drafts only, tagged "ai-draft", linked to the Jira story.
+- Never update or delete existing or approved cases; report needed changes as a comment instead.
+- Create at most 15 new cases per story per run.
+- Automate only approved cases.
+
 ## Never
+
 - Weaken, delete or skip existing assertions to make a test pass.
-- Push to main, merge, or force-push. Always work on a branch and open a pull request.
-- Commit secrets, .env, .playwright-mcp/ or other temporary files.
+- Push to main, merge, or force-push. Always work on a `qa-test/` branch and open a pull request.
+- Commit secrets, `.env`, `.playwright-mcp/` or other temporary files.
 
 ## When unsure
+
 Stop and ask instead of guessing.

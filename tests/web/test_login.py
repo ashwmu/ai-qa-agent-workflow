@@ -1,8 +1,8 @@
 """Login tests for Jira story DEMO-4: User can log in to the store.
 
-Acceptance criteria covered:
-    AC 1: valid username and password -> user lands on the Products page
-    AC 2: wrong password -> error message, user stays on the login page
+Acceptance criteria:
+    AC 1: valid username and password -> user lands on the Products page (covered)
+    AC 2: wrong password -> error message, user stays on the login page (covered)
 
 Tests use page objects only; selectors live in framework/locators/.
 """
