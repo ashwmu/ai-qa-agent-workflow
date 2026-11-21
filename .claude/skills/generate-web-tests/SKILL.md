@@ -3,8 +3,10 @@ name: generate-web-tests
 description: Automate a DEMO story's Published AIO test cases as Playwright Pytest tests, run them, and open a pull request. Use after cases are published in AIO.
 ---
 
-1. Fetch the story's AIO cases with status "Published". Stop if there are none.
-   Skip cases already automated (search tests/ for their case marker). Skip cases whose Automation status is "Manual".
+1. Fetch the story's AIO cases fresh (don't rely on earlier results). Automate only cases
+   with status "Published" AND Automation status "To Be Automated". If a Published case has
+   an empty or other automation status, list it in the report and skip it. Stop if none qualify.
+   Skip cases already automated (search tests/ for their case marker).
 2. Create a branch: qa-test/DEMO-X-<short-name>.
 3. Use the Playwright MCP server to confirm real selectors on saucedemo.com. Add new
    selectors to framework/locators/ and new actions (with docstrings) to framework/pages/.
