@@ -4,7 +4,7 @@ description: Automate a DEMO story's Published AIO test cases as Playwright Pyte
 ---
 
 1. Fetch the story's AIO cases with status "Published". Stop if there are none.
-   Skip cases already automated (search tests/ for their case marker).
+   Skip cases already automated (search tests/ for their case marker). Skip cases whose Automation status is "Manual".
 2. Create a branch: qa-test/DEMO-X-<short-name>.
 3. Use the Playwright MCP server to confirm real selectors on saucedemo.com. Add new
    selectors to framework/locators/ and new actions (with docstrings) to framework/pages/.

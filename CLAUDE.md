@@ -108,6 +108,8 @@ Three layers, with a one-way dependency: **tests → pages → locators**, plus 
 - Never update or delete existing cases; report needed changes as a comment instead.
 - Create at most 15 new cases per story per run.
 - Automate only "Published" cases.
+- Set Automation status only when creating a case ("To Be Automated" or "Manual");
+  never change it afterward. "Automated" is set after merge by a person (later by CI).
 
 ## Never
 
