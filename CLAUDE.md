@@ -98,6 +98,8 @@ Three layers, with a one-way dependency: **tests → pages → locators**, plus 
 - Read stories and add comments only.
 - Never edit summaries, descriptions or acceptance criteria.
 - Never change status, assignee or priority; never delete.
+- Whenever you open a pull request for a Jira story (title starts with "DEMO-X:"), comment
+  its link on that story, ending with "Posted by the AI test-case agent."
 
 ## AIO rules
 
