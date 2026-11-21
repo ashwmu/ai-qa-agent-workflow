@@ -12,10 +12,13 @@ Input: a Jira story key in space DEMO (e.g. DEMO-5). If none is given, ask for i
 2. Create a branch: qa-test/DEMO-X-<short-name>.
 3. Use the Playwright MCP server to confirm real selectors on saucedemo.com. Add new
    selectors to framework/locators/ and new actions (with docstrings) to framework/pages/.
-4. Write tests in tests/web/ following CLAUDE.md: one test per AIO case, tagged
-   @pytest.mark.story("DEMO-X") and @pytest.mark.case("<AIO key>"); test docstrings
-   start with "AC n:" or "S-n:"; the file docstring lists every AC as covered or not
-   covered yet.
+4. Write tests in tests/web/<feature>/ following CLAUDE.md: add to the existing file for that
+   feature if there is one, otherwise create one with a unique file name. Update existing tests
+   in place when a story changes behavior they already cover; never duplicate them. One test per
+   AIO case, tagged @pytest.mark.story("DEMO-X") and @pytest.mark.case("<AIO key>"). Test
+   docstrings use the format "DEMO-X AC n: ..." or "DEMO-X S-n: ..." with the real numbers
+   (e.g. "DEMO-4 AC 2: ..."). If the story isn't in the file docstring's
+   "Jira stories covered:" list, add it.
 5. Run: python -m pytest --story DEMO-X --count=3 -v. All must pass 3 times. If one
    fails, fix the test or report a possible bug; never weaken an assertion.
 6. Commit, push the branch, and open a pull request titled "DEMO-X: <summary>" listing

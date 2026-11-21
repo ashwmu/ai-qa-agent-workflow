@@ -40,6 +40,9 @@ Three layers, with a one-way dependency: **tests → pages → locators**, plus 
 - `tests/web/`: tests only, one file per feature.
 - `conftest.py` (repo root): adds the `--story` option. It must stay at the root, or the option
   won't register. Untagged tests are deselected whenever `--story` is used.
+- `tests/web/<feature>/`: tests grouped by feature (login, cart, checkout), one file per
+  behavior area. Files and docstrings describe the feature, not a story. Traceability comes
+  from each test's `story` and `case` markers and from AIO, not from file names.
 
 ## Rules for tests
 
@@ -59,13 +62,16 @@ Three layers, with a one-way dependency: **tests → pages → locators**, plus 
 
 - Tag every test with its story and its AIO case: `@pytest.mark.story("DEMO-X")` and
   `@pytest.mark.case("<AIO case key>")`. Every automated test maps to exactly one approved AIO case.
-- Every test file starts with a docstring naming the Jira story and listing every acceptance
-  criterion (AC) from the story, numbered exactly as in Jira, each marked "covered" or
-  "not covered yet" (no test in tests/ checks it). AC numbers come only from the Jira story.
-- In the same docstring, list suggestions approved as extra QA tests (not added to the story)
-  under "Suggested by QA (not in story)", numbered S-1, S-2...
-- Every test has a docstring starting with its AC or suggestion number, e.g. "AC 2: ..." or "S-1: ...".
-- See `tests/web/test_login.py` for the format.
+- Each test file starts with a docstring naming the feature, then "Jira stories covered:"
+  listing each story that has tests in the file as "DEMO-X: <story summary from Jira>".
+  When you add tests for a new story, add it to this list.
+- Every test has a docstring starting with its story and AC or suggestion number, in the
+  format "DEMO-X AC n: ..." or "DEMO-X S-n: ...", using the real numbers
+  (e.g. "DEMO-5 AC 1: ..." or "DEMO-6 S-1: ..."). AC numbers come only from the Jira story;
+  S-n numbers are QA suggestions approved in AIO but not in the story.
+- Coverage per story (which ACs and suggestions are automated) is tracked in AIO through each
+  case's Jira requirement link and automation status, not in test files.
+- See `tests/web/login/test_login.py` for the format.
 
 ## Workflow for a new story
 
