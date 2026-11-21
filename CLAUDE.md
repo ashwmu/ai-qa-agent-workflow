@@ -117,4 +117,6 @@ Three layers, with a one-way dependency: **tests → pages → locators**, plus 
 
 ## When unsure
 
-Stop and ask instead of guessing.
+- Stop and ask instead of guessing.
+- If an MCP call fails with an authentication or permission error, stop and tell the user to
+  re-authenticate that server with /mcp. Never retry with a different account or tool.
