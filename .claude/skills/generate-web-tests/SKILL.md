@@ -19,6 +19,6 @@ Input: a Jira story key in space DEMO (e.g. DEMO-5). If none is given, ask for i
 5. Run: python -m pytest --story DEMO-X --count=3 -v. All must pass 3 times. If one
    fails, fix the test or report a possible bug; never weaken an assertion.
 6. Commit, push the branch, and open a pull request titled "DEMO-X: <summary>" listing
-   the AIO cases automated, any skipped (with the reason), and any not automated.
+   the AIO cases automated, any skipped (with the reason), and any not automated (with the reason).
 7. Comment the pull request link on the Jira story, ending with "Posted by the AI
    test-case agent." Don't change the story or AIO cases. Stop; do not merge.
