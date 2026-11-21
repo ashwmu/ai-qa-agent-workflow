@@ -118,6 +118,7 @@ Three layers, with a one-way dependency: **tests → pages → locators**, plus 
 - Weaken, delete or skip existing assertions to make a test pass.
 - Push to main, merge, or force-push. Always work on a `qa-test/` branch and open a pull request.
 - Commit secrets, `.env`, `.playwright-mcp/` or other temporary files.
+- Only push branches named qa-test/...; other branch pushes are not allowed.
 
 ## When unsure
 
