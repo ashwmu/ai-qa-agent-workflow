@@ -16,10 +16,11 @@ from framework.pages.login_page import LoginPage
 
 
 @pytest.mark.story("DEMO-4")
-def test_valid_user_lands_on_products_page(page: Page):
+def test_valid_user_lands_on_products_page(page: Page, base_url: str):
     """AC 1: a valid user logs in and lands on the Products page.
 
-    `page` is a fresh browser tab from the pytest-playwright fixture.
+    `page` is a fresh browser tab from the pytest-playwright fixture;
+    `base_url` comes from pytest.ini, so the host isn't hard-coded.
     """
     # Arrange: open the login page
     login_page = LoginPage(page)
@@ -30,12 +31,12 @@ def test_valid_user_lands_on_products_page(page: Page):
 
     # Assert: two proofs of success -- the right URL, and the page rendered
     inventory = InventoryPage(page)
-    expect(page).to_have_url("https://www.saucedemo.com/inventory.html")
+    expect(page).to_have_url(f"{base_url}/inventory.html")
     expect(inventory.title).to_have_text("Products")
 
 
 @pytest.mark.story("DEMO-4")
-def test_wrong_password_shows_error(page: Page):
+def test_wrong_password_shows_error(page: Page, base_url: str):
     """AC 2: a wrong password shows an error and the user stays on the login page."""
     # Arrange: open the login page
     login_page = LoginPage(page)
@@ -50,4 +51,6 @@ def test_wrong_password_shows_error(page: Page):
         "Username and password do not match any user in this service"
     )
     # ...and the user was NOT logged in: still on the login page
-    expect(page).to_have_url("https://www.saucedemo.com/")
+    expect(page).to_have_url(f"{base_url}/")
+    # OLD, do not copy: hard-coded host. Use base_url (see line above).
+    # expect(page).to_have_url("https://www.saucedemo.com/")
