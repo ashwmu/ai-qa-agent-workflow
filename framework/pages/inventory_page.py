@@ -29,3 +29,15 @@ class InventoryPage:
 
         # Page heading; the text should be "Products"
         self.title = page.locator(inventory.TITLE)
+
+        # The list of products; present only when the user is logged in
+        self.product_list = page.locator(inventory.INVENTORY_LIST)
+
+    def open(self):
+        """Go straight to the Products page by URL.
+
+        "/inventory.html" is joined with base_url from pytest.ini. If the
+        user isn't logged in, the site redirects back to the login page;
+        tests assert where the user ends up.
+        """
+        self.page.goto("/inventory.html")

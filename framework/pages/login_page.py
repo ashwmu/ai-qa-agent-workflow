@@ -65,3 +65,13 @@ class LoginPage:
         self.username.fill(username)
         self.password.fill(password)
         self.login_button.click()
+
+    def login_with_enter(self, username: str, password: str):
+        """Fill in the login form and submit it by pressing Enter.
+
+        Same as login(), but presses Enter in the password field instead
+        of clicking the Login button. Does not check the result.
+        """
+        self.username.fill(username)
+        self.password.fill(password)
+        self.password.press("Enter")
