@@ -14,7 +14,7 @@
     },
     "aio": {
       "type": "http",
-      "url": "https://tcms-prod-us.aiojiraapps.com/aiotcms-mcp/v1/YOUR-TENANT-ID/mcp"
+      "url": "${AIO_MCP_URL}"
     }
   }
 }
