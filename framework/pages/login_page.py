@@ -32,6 +32,9 @@ class LoginPage:
         # Red error box; appears only after a failed login
         self.error = page.locator(login.ERROR)
 
+        # X button inside the error box; closes the error
+        self.error_close_button = page.locator(login.ERROR_CLOSE_BUTTON)
+
     def open(self):
         """Go to the login page.
 
@@ -75,3 +78,11 @@ class LoginPage:
         self.username.fill(username)
         self.password.fill(password)
         self.password.press("Enter")
+
+    def dismiss_error(self):
+        """Close the error message by clicking its X button.
+
+        Does not check the result; tests assert that the error is gone
+        and where the user is.
+        """
+        self.error_close_button.click()

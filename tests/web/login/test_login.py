@@ -2,6 +2,7 @@
 
 Jira stories covered:
     DEMO-4: User can log in to the store
+    DEMO-5: Locked-out user cannot log in
 """
 
 import pytest
@@ -177,3 +178,137 @@ def test_username_of_only_spaces_is_not_treated_as_empty(page: Page, base_url: s
     )
     expect(login_page.error).not_to_contain_text("Username is required")
     expect(page).to_have_url(f"{base_url}/")
+
+
+@pytest.mark.story("DEMO-5")
+@pytest.mark.case("DEMO-TC-1")
+def test_locked_out_user_sees_error(page: Page, base_url: str):
+    """DEMO-5 AC 1: a locked-out user sees the locked-out error."""
+    # Arrange: open the login page
+    login_page = LoginPage(page)
+    login_page.open()
+
+    # Act: log in as the locked-out user with the correct password
+    login_page.login(users.LOCKED_OUT_USER, users.PASSWORD)
+
+    # Assert: the locked-out error shows and the user stays on the login page
+    # AIO DEMO-TC-1, step 2 expected results:
+
+    # - error "Sorry, this user has been locked out." shows
+    expect(login_page.error).to_contain_text("Sorry, this user has been locked out.")
+
+    # - the user stays on the login page
+    expect(page).to_have_url(f"{base_url}/")
+
+
+@pytest.mark.story("DEMO-5")
+@pytest.mark.case("DEMO-TC-6")
+def test_locked_out_user_stays_on_login_page(page: Page, base_url: str):
+    """DEMO-5 AC 2: after a login attempt, a locked-out user stays on the login page."""
+    # Arrange: open the login page
+    login_page = LoginPage(page)
+    login_page.open()
+
+    # Act: log in as the locked-out user with the correct password
+    login_page.login(users.LOCKED_OUT_USER, users.PASSWORD)
+
+    # Assert: still on the login page, form still shown, locked-out error shown
+    # AIO DEMO-TC-6, step 2 expected results:
+
+    # - URL is still https://www.saucedemo.com/ (not /inventory.html)
+    expect(page).to_have_url(f"{base_url}/")
+
+    # - username field, password field and Login button are still visible
+    expect(login_page.username).to_be_visible()
+    expect(login_page.password).to_be_visible()
+    expect(login_page.login_button).to_be_visible()
+
+    # - error 'Epic sadface: Sorry, this user has been locked out.' is shown
+    expect(login_page.error).to_contain_text(
+        "Epic sadface: Sorry, this user has been locked out."
+    )
+
+
+@pytest.mark.story("DEMO-5")
+@pytest.mark.case("DEMO-TC-7")
+def test_locked_out_user_cannot_open_products_page_by_url(page: Page):
+    """DEMO-5 AC 2: after a locked-out login attempt, the Products page URL does not let the user in."""
+    # Arrange: open the login page and try to log in as the locked-out user
+    login_page = LoginPage(page)
+    inventory = InventoryPage(page)
+    login_page.open()
+    login_page.login(users.LOCKED_OUT_USER, users.PASSWORD)
+
+    # Act: go straight to the Products page by URL
+    inventory.open()
+
+    # Assert: sent back to the login form with the logged-in-only error, no products
+    # AIO DEMO-TC-7, step 2 expected results:
+
+    # - The login form is shown (Login button visible)
+    expect(login_page.login_button).to_be_visible()
+
+    # - no product list is shown
+    expect(inventory.product_list).to_have_count(0)
+
+    # - error 'Epic sadface: You can only access '/inventory.html' when you are logged in.' is shown
+    expect(login_page.error).to_contain_text(
+        "Epic sadface: You can only access '/inventory.html' when you are logged in."
+    )
+
+
+@pytest.mark.story("DEMO-5")
+@pytest.mark.case("DEMO-TC-8")
+def test_locked_out_user_with_wrong_password_sees_credentials_error(page: Page, base_url: str):
+    """DEMO-5 S-1: a locked-out user with a wrong password sees the credentials error."""
+    # Arrange: open the login page
+    login_page = LoginPage(page)
+    login_page.open()
+
+    # Act: locked-out username, wrong password (inline: it's the value under test)
+    login_page.login(users.LOCKED_OUT_USER, "wrong_password")
+
+    # Assert: the credentials error (not the locked-out one), still on the login page
+    # AIO DEMO-TC-8, step 2 expected results:
+
+    # - Error 'Epic sadface: Username and password do not match any user in this service' is shown
+    expect(login_page.error).to_contain_text(
+        "Epic sadface: Username and password do not match any user in this service"
+    )
+
+    # - URL is still https://www.saucedemo.com/
+    expect(page).to_have_url(f"{base_url}/")
+
+
+@pytest.mark.story("DEMO-5")
+@pytest.mark.case("DEMO-TC-9")
+def test_dismissing_locked_out_error_keeps_user_on_login_page(page: Page, base_url: str):
+    """DEMO-5 S-2: closing the locked-out error keeps the user on the login page."""
+    # Arrange: open the login page and try to log in as the locked-out user
+    login_page = LoginPage(page)
+    login_page.open()
+    login_page.login(users.LOCKED_OUT_USER, users.PASSWORD)
+
+    # Step 1's result is checked because this case is about that error:
+    # without it, "no longer visible" below would pass even if it never appeared.
+    # AIO DEMO-TC-9, step 1 expected results:
+
+    # - Error 'Epic sadface: Sorry, this user has been locked out.' is shown
+    expect(login_page.error).to_contain_text(
+        "Epic sadface: Sorry, this user has been locked out."
+    )
+
+    # Act: close the error with its X button
+    login_page.dismiss_error()
+
+    # Assert: the error is gone and the user is still on the login page
+    # AIO DEMO-TC-9, step 2 expected results:
+
+    # - The error message is no longer visible
+    expect(login_page.error).to_be_hidden()
+
+    # - URL is still https://www.saucedemo.com/
+    expect(page).to_have_url(f"{base_url}/")
+
+    # - the Login button is visible
+    expect(login_page.login_button).to_be_visible()
