@@ -59,13 +59,7 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           claude_args: '--max-turns 40 --allowedTools "Bash(gh issue create:*)"'
           prompt: |
-            The nightly web test run on branch ${{ github.ref_name }} failed. Follow CLAUDE.md.
-            Change no code and push nothing.
-            1. Run python -m pytest tests/web -v to find the failing tests.
-            2. Rerun each failing test 3 times to check for flakiness.
-            3. Classify each failure as flaky, broken locator, or possible product bug,
-               using the self-heal skill's definitions; confirm on saucedemo.com.
-            4. For each failure, name its story and AIO case from the test's markers.
-            5. Open one GitHub issue titled "Nightly triage: <date>" with a table
-               (test, story, case, classification, evidence) and a suggested next step for
-               each, using: gh issue create --title "..." --body "..."
+            The nightly web test run on branch ${{ github.ref_name }} failed.
+            Use the triage skill. Change no code and push nothing.
+            Put the report in one GitHub issue titled "Nightly triage: <today's date>",
+            created with: gh issue create --title "..." --body "..."
