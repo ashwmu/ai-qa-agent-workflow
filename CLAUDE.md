@@ -56,6 +56,16 @@ Three layers, with a one-way dependency: **tests → pages → locators**, plus 
 - Reuse existing page objects, methods and test users before adding new ones.
 - Add docstrings to new page objects and methods.
 - Use Arrange / Act / Assert comments.
+- Assertions: each `expect(...)` checks one expected-result bullet from the test's AIO case.
+  Format the Assert block like this, one "# - " comment per assertion, in AIO order,
+  with a blank line between pairs:
+  ```python
+  # Assert: <one-line summary>
+  # AIO <case key>, step <n> expected results:
+
+  # - <bullet copied from AIO>
+  expect(...)
+  ```
 
 ## Story traceability
 
