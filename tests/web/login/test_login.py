@@ -194,10 +194,10 @@ def test_locked_out_user_sees_error(page: Page, base_url: str):
     # Assert: the locked-out error shows and the user stays on the login page
     # AIO DEMO-TC-1, step 2 expected results:
 
-    # - error "Sorry, this user has been locked out." shows
+    # error "Sorry, this user has been locked out." shows
     expect(login_page.error).to_contain_text("Sorry, this user has been locked out.")
 
-    # - the user stays on the login page
+    # the user stays on the login page
     expect(page).to_have_url(f"{base_url}/")
 
 
@@ -215,15 +215,15 @@ def test_locked_out_user_stays_on_login_page(page: Page, base_url: str):
     # Assert: still on the login page, form still shown, locked-out error shown
     # AIO DEMO-TC-6, step 2 expected results:
 
-    # - URL is still https://www.saucedemo.com/ (not /inventory.html)
+    # URL is still https://www.saucedemo.com/ (not /inventory.html)
     expect(page).to_have_url(f"{base_url}/")
 
-    # - username field, password field and Login button are still visible
+    # username field, password field and Login button are still visible
     expect(login_page.username).to_be_visible()
     expect(login_page.password).to_be_visible()
     expect(login_page.login_button).to_be_visible()
 
-    # - error 'Epic sadface: Sorry, this user has been locked out.' is shown
+    # error 'Epic sadface: Sorry, this user has been locked out.' is shown
     expect(login_page.error).to_contain_text(
         "Epic sadface: Sorry, this user has been locked out."
     )
@@ -245,13 +245,13 @@ def test_locked_out_user_cannot_open_products_page_by_url(page: Page):
     # Assert: sent back to the login form with the logged-in-only error, no products
     # AIO DEMO-TC-7, step 2 expected results:
 
-    # - The login form is shown (Login button visible)
+    # The login form is shown (Login button visible)
     expect(login_page.login_button).to_be_visible()
 
-    # - no product list is shown
+    # no product list is shown
     expect(inventory.product_list).to_have_count(0)
 
-    # - error 'Epic sadface: You can only access '/inventory.html' when you are logged in.' is shown
+    # error 'Epic sadface: You can only access '/inventory.html' when you are logged in.' is shown
     expect(login_page.error).to_contain_text(
         "Epic sadface: You can only access '/inventory.html' when you are logged in."
     )
@@ -271,12 +271,12 @@ def test_locked_out_user_with_wrong_password_sees_credentials_error(page: Page, 
     # Assert: the credentials error (not the locked-out one), still on the login page
     # AIO DEMO-TC-8, step 2 expected results:
 
-    # - Error 'Epic sadface: Username and password do not match any user in this service' is shown
+    # Error 'Epic sadface: Username and password do not match any user in this service' is shown
     expect(login_page.error).to_contain_text(
         "Epic sadface: Username and password do not match any user in this service"
     )
 
-    # - URL is still https://www.saucedemo.com/
+    # URL is still https://www.saucedemo.com/
     expect(page).to_have_url(f"{base_url}/")
 
 
@@ -293,7 +293,7 @@ def test_dismissing_locked_out_error_keeps_user_on_login_page(page: Page, base_u
     # without it, "no longer visible" below would pass even if it never appeared.
     # AIO DEMO-TC-9, step 1 expected results:
 
-    # - Error 'Epic sadface: Sorry, this user has been locked out.' is shown
+    # Error 'Epic sadface: Sorry, this user has been locked out.' is shown
     expect(login_page.error).to_contain_text(
         "Epic sadface: Sorry, this user has been locked out."
     )
@@ -304,11 +304,11 @@ def test_dismissing_locked_out_error_keeps_user_on_login_page(page: Page, base_u
     # Assert: the error is gone and the user is still on the login page
     # AIO DEMO-TC-9, step 2 expected results:
 
-    # - The error message is no longer visible
+    # The error message is no longer visible
     expect(login_page.error).to_be_hidden()
 
-    # - URL is still https://www.saucedemo.com/
+    # URL is still https://www.saucedemo.com/
     expect(page).to_have_url(f"{base_url}/")
 
-    # - the Login button is visible
+    # the Login button is visible
     expect(login_page.login_button).to_be_visible()

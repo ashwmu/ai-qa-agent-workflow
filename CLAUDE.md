@@ -43,7 +43,6 @@ Three layers, with a one-way dependency: **tests → pages → locators**, plus 
   behavior area. Files and docstrings describe the feature, not a story. Traceability comes
   from each test's `story` and `case` markers and from AIO, not from file names.
 
-
 ## Rules for tests
 
 - Use page objects; never put selectors or `page.locator/fill/click` in tests.
