@@ -12,8 +12,11 @@ Environment:
                    Set it if your site's data is in another region; use the API URL
                    shown under My settings > API token.
 
-Endpoint used (from AIO's OpenAPI spec, /aio-tcms/api/v1/openapi.json):
+Endpoints used (from AIO's OpenAPI spec, /aio-tcms/api/v1/openapi.json):
     GET /project/{jiraProjectId}/traceability/requirement/{requirementId}
+        cases linked to the story (its steps come back empty, so also:)
+    GET /project/{jiraProjectId}/testcase/{testCaseId}/detail?version=<n>
+        each case's steps, for the version linked to the story
     Auth header: "Authorization: AioAuth <token>"
 
 Read-only by design: no create, update or delete. The token is never printed.
@@ -76,6 +79,12 @@ def list_cases(story_key):
     cases = []
     for link in links:
         case = link.get("testCase") or {}
+        if case.get("key"):
+            # The traceability response leaves steps empty, so read each case's
+            # detail, pinned to the version linked to the story.
+            version = case.get("version")
+            query = f"?version={int(version)}" if version else ""
+            case = get(f"/project/{project}/testcase/{urllib.parse.quote(case['key'])}/detail{query}")
         cases.append({
             "key": case.get("key"),
             "title": case.get("title"),
