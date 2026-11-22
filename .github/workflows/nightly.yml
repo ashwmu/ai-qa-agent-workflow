@@ -57,7 +57,7 @@ jobs:
           AIO_API_TOKEN: ${{ secrets.AIO_API_TOKEN }}
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          claude_args: '--max-turns 40 --allowedTools "Bash(gh issue create:*)"'
+          claude_args: '--max-turns 40 --allowedTools "Bash(gh issue create:*)" --disallowedTools "Edit,Write,Bash(git commit:*),Bash(git push:*)"'
           prompt: |
             The nightly web test run on branch ${{ github.ref_name }} failed.
             Use the triage skill. Change no code and push nothing.

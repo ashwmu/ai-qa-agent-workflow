@@ -6,7 +6,11 @@ description: Classify failing web tests as flaky, broken locator or possible pro
 Input: the failing run (in CI, the current checkout); optionally test names.
 
 1. Run python -m pytest tests/web -v to find the failing tests.
-2. Group failures by error. Rerun one test per group 3 times; rerun all only if errors differ.
+2. Group failures by error message. For each group, rerun one test 3 times
+   (python -m pytest <test> --count=3):
+   - Fails 3 of 3: deterministic; the whole group has one cause.
+   - Passes at least once: possibly flaky; rerun every test in that group 3 times
+     and report each test's result separately.
 3. Classify each failure, using the self-heal skill's definitions:
    - Flaky: passes on some reruns without changes.
    - Broken locator: the selector matches nothing on the live site, but the feature works.
