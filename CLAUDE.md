@@ -80,13 +80,13 @@ Three layers, with a one-way dependency: **tests → pages → locators**, plus 
 - Add docstrings to new page objects and methods.
 - Use Arrange / Act / Assert comments.
 - Assertions: each `expect(...)` checks one expected-result bullet from the test's AIO case.
-  Format the Assert block like this, one "# - " comment per assertion, in AIO order,
-  with a blank line between pairs:
+  Format the Assert block like this, one comment per assertion quoting its AIO bullet,
+  in AIO order, with a blank line between pairs:
   ```python
   # Assert: <one-line summary>
   # AIO <case key>, step <n> expected results:
 
-  # - <bullet copied from AIO>
+  # <bullet copied from AIO>
   expect(...)
   ```
 - Assert every expected-result bullet of the step that is the point of the test (usually

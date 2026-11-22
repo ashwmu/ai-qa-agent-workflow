@@ -25,7 +25,7 @@ Input: a Jira story key in space DEMO (e.g. DEMO-5). If none is given, ask for i
    - Docstring: format "DEMO-X AC n: ..." or "DEMO-X S-n: ..." with the real numbers
      (e.g. "DEMO-4 AC 2: ...").
    - Assertions: one per expected-result bullet of the step that is the point of the test,
-     in AIO order, each with that bullet quoted in a "# - " comment above it (format and
+     in AIO order, each with that bullet quoted in a comment above it (format and
      which steps to assert: CLAUDE.md, "Rules for tests"). Don't add assertions the case
      doesn't list; if one seems needed, list it in the PR as a suggested change to the case.
    - When you edit an existing test, add any missing assertion comments.
