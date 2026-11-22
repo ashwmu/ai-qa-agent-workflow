@@ -1,0 +1,71 @@
+name: Nightly tests
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 7 * * *"   # daily at 11:30 PM Pacific (07:30 UTC)
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Run web tests
+        run: python -m pytest tests/web -v --tracing retain-on-failure --output test-results
+      - name: Upload traces on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: test-results/
+
+  triage:
+    needs: tests
+    if: failure()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Claude triage
+        uses: anthropics/claude-code-action@v1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+          JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+          JIRA_CLOUD_ID: ${{ vars.JIRA_CLOUD_ID }}
+          AIO_API_TOKEN: ${{ secrets.AIO_API_TOKEN }}
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_args: '--max-turns 40 --allowedTools "Bash(gh issue create:*)"'
+          prompt: |
+            The nightly web test run on branch ${{ github.ref_name }} failed. Follow CLAUDE.md.
+            Change no code and push nothing.
+            1. Run python -m pytest tests/web -v to find the failing tests.
+            2. Rerun each failing test 3 times to check for flakiness.
+            3. Classify each failure as flaky, broken locator, or possible product bug,
+               using the self-heal skill's definitions; confirm on saucedemo.com.
+            4. For each failure, name its story and AIO case from the test's markers.
+            5. Open one GitHub issue titled "Nightly triage: <date>" with a table
+               (test, story, case, classification, evidence) and a suggested next step for
+               each, using: gh issue create --title "..." --body "..."
