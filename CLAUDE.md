@@ -71,6 +71,7 @@ Three layers, with a one-way dependency: **tests → pages → locators**, plus 
   the last). Earlier steps' results (e.g. "Fields are filled") are setup; assert them only
   if the case is about them.
 
+
 ## Story traceability
 
 - Tag every test with its story and its AIO case: `@pytest.mark.story("DEMO-X")` and
