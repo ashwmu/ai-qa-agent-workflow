@@ -26,10 +26,13 @@
         "Bash(git commit:*)",
         "Bash(git checkout -b qa-test/:*)",
         "Bash(git push -u origin qa-test/:*)",
-        "Bash(gh pr create:*)"
+        "Bash(gh pr create:*)",
+        "Bash(python scripts/jira.py get:*)", 
+        "Bash(python scripts/aio.py cases:*)",
+        "mcp__atlassian__addOrEditJiraIssueComment",
+        "Bash(python scripts/jira.py comment:*)"
       ],
       "ask": [
-        "mcp__atlassian__addOrEditJiraIssueComment",
         "mcp__aio__create_folder"
       ],
       "deny": [

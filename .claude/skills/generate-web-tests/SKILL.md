@@ -5,6 +5,8 @@ description: Automate a DEMO story's Published AIO test cases as Playwright Pyte
 
 Input: a Jira story key in space DEMO (e.g. DEMO-5). If none is given, ask for it; never guess.
 
+In CI, read Jira and AIO with the scripts listed in CLAUDE.md ("Jira and AIO in CI").
+
 1. Fetch the story's AIO cases fresh (don't rely on earlier results).
    - Automate only cases with status "Published" AND automation status "To Be Automated".
    - If a Published case has an empty or other automation status, list it in the report and skip it.

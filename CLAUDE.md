@@ -134,12 +134,27 @@ Three layers, with a one-way dependency: **tests → pages → locators**, plus 
 - Set Automation status only when creating a case ("To Be Automated" or "Manual");
   never change it afterward. "Automated" is set after merge by a person (later by CI).
 
+
+## Jira and AIO in CI
+
+In GitHub Actions the Jira and AIO MCP servers can't sign in. Use these scripts instead:
+- `python scripts/jira.py get DEMO-X`: read a story and its comments.
+- `python scripts/aio.py cases DEMO-X`: list the story's AIO cases (read-only).
+- `python scripts/jira.py comment DEMO-X "<text>"`: add a comment. Facts only (PR link,
+  cases automated, test results), at most 2 comments per story per run.
+
+On the laptop, comment with the Jira MCP server as usual.
+Drafting AIO test cases (generate-test-cases) runs only on the laptop. In CI, never create
+AIO cases; if asked, say so and stop.
+
+
 ## Never
 
 - Weaken, delete or skip existing assertions to make a test pass.
 - Push to main, merge, or force-push. Always work on a `qa-test/` branch and open a pull request.
 - Commit secrets, `.env`, `.playwright-mcp/` or other temporary files.
-- Only push branches named qa-test/...; other branch pushes are not allowed.
+- Push a branch that isn't named `qa-test/...`.
+
 
 ## When unsure
 
