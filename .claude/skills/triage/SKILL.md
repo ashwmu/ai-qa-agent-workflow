@@ -6,13 +6,15 @@ description: Classify failing web tests as flaky, broken locator or possible pro
 Input: the failing run (in CI, the current checkout); optionally test names.
 
 1. Run python -m pytest tests/web -v to find the failing tests.
-2. Rerun each failing test 3 times: python -m pytest <test> --count=3.
+2. Group failures by error. Rerun one test per group 3 times; rerun all only if errors differ.
 3. Classify each failure, using the self-heal skill's definitions:
    - Flaky: passes on some reruns without changes.
    - Broken locator: the selector matches nothing on the live site, but the feature works.
    - Possible product bug: the page behaves differently from the case's expected result.
    Confirm on saucedemo.com with Playwright.
 4. For each failure, take its story and AIO case from the test's story and case markers.
+   Confirm them: in CI, with python scripts/jira.py get DEMO-X and python scripts/aio.py
+   cases DEMO-X (see CLAUDE.md "Jira and AIO in CI"); on the laptop, with the MCP servers.
 5. Report a table with these columns, in this order: test, story, case, classification,
    evidence (error message, what the page showed), suggested next step.
    Next steps: flaky → investigate timing; broken locator → run the self-heal skill;
