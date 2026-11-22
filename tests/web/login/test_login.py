@@ -194,10 +194,10 @@ def test_locked_out_user_sees_error(page: Page, base_url: str):
     # Assert: the locked-out error shows and the user stays on the login page
     # AIO DEMO-TC-1, step 2 expected results:
 
-    # error "Sorry, this user has been locked out." shows
+    # Error “Sorry, this user has been locked out.” shows
     expect(login_page.error).to_contain_text("Sorry, this user has been locked out.")
 
-    # the user stays on the login page
+    # The user stays on the login page.
     expect(page).to_have_url(f"{base_url}/")
 
 
@@ -223,7 +223,7 @@ def test_locked_out_user_stays_on_login_page(page: Page, base_url: str):
     expect(login_page.password).to_be_visible()
     expect(login_page.login_button).to_be_visible()
 
-    # error 'Epic sadface: Sorry, this user has been locked out.' is shown
+    # Error 'Epic sadface: Sorry, this user has been locked out.' is shown
     expect(login_page.error).to_contain_text(
         "Epic sadface: Sorry, this user has been locked out."
     )
@@ -239,6 +239,15 @@ def test_locked_out_user_cannot_open_products_page_by_url(page: Page):
     login_page.open()
     login_page.login(users.LOCKED_OUT_USER, users.PASSWORD)
 
+    # Step 1's result is checked because this case is about a locked-out user:
+    # it proves the login attempt was the locked-out one before the direct URL.
+    # AIO DEMO-TC-7, step 1 expected results:
+
+    # Error 'Epic sadface: Sorry, this user has been locked out.' is shown
+    expect(login_page.error).to_contain_text(
+        "Epic sadface: Sorry, this user has been locked out."
+    )
+
     # Act: go straight to the Products page by URL
     inventory.open()
 
@@ -248,7 +257,7 @@ def test_locked_out_user_cannot_open_products_page_by_url(page: Page):
     # The login form is shown (Login button visible)
     expect(login_page.login_button).to_be_visible()
 
-    # no product list is shown
+    # No product list is shown
     expect(inventory.product_list).to_have_count(0)
 
     # error 'Epic sadface: You can only access '/inventory.html' when you are logged in.' is shown
@@ -271,12 +280,12 @@ def test_locked_out_user_with_wrong_password_sees_credentials_error(page: Page, 
     # Assert: the credentials error (not the locked-out one), still on the login page
     # AIO DEMO-TC-8, step 2 expected results:
 
-    # Error 'Epic sadface: Username and password do not match any user in this service' is shown
+    # Error 'Epic sadface: Username and password do not match any user in this service' is shown;
     expect(login_page.error).to_contain_text(
         "Epic sadface: Username and password do not match any user in this service"
     )
 
-    # URL is still https://www.saucedemo.com/
+    # URL is still the login page (/), e.g. https://www.saucedemo.com/
     expect(page).to_have_url(f"{base_url}/")
 
 
@@ -307,8 +316,8 @@ def test_dismissing_locked_out_error_keeps_user_on_login_page(page: Page, base_u
     # The error message is no longer visible
     expect(login_page.error).to_be_hidden()
 
-    # URL is still https://www.saucedemo.com/
+    # URL is still the login page (/), e.g. https://www.saucedemo.com/
     expect(page).to_have_url(f"{base_url}/")
 
-    # the Login button is visible
+    # The Login button is visible
     expect(login_page.login_button).to_be_visible()
