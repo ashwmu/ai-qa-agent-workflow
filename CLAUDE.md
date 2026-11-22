@@ -43,29 +43,7 @@ Three layers, with a one-way dependency: **tests → pages → locators**, plus 
   behavior area. Files and docstrings describe the feature, not a story. Traceability comes
   from each test's `story` and `case` markers and from AIO, not from file names.
 
-## Rules for tests
 
-- Use page objects; never put selectors or `page.locator/fill/click` in tests.
-- Add new selectors to `framework/locators/`; prefer `[data-test='...']` attributes.
-- In page objects, create Locators in `__init__`, then call `.fill()`/`.click()` on them.
-- Navigate with relative paths (`page.goto("/")`); never hard-code the host.
-- Assert with Playwright's auto-waiting `expect(...)`, never bare `assert`.
-- Every test asserts a real outcome (URL, title, text, badge count, error message), not just "no error".
-- saucedemo errors start with "Epic sadface:", so check error text with `to_contain_text`.
-- Reusable data comes from `framework/data/`; values under test (e.g. a wrong password) stay inline.
-- Reuse existing page objects, methods and test users before adding new ones.
-- Add docstrings to new page objects and methods.
-- Use Arrange / Act / Assert comments.
-- Assertions: each `expect(...)` checks one expected-result bullet from the test's AIO case.
-  Format the Assert block like this, one "# - " comment per assertion, in AIO order,
-  with a blank line between pairs:
-  ```python
-  # Assert: <one-line summary>
-  # AIO <case key>, step <n> expected results:
-
-  # - <bullet copied from AIO>
-  expect(...)
-  ```
 ## Rules for tests
 
 - Use page objects; never put selectors or `page.locator/fill/click` in tests.
