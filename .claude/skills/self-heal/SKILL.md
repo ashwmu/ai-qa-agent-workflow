@@ -15,7 +15,10 @@ Input: the failing pull request (in CI, the PR this comment is on).
 4. Broken locator only: fix it in framework/locators/ and nothing else. Never change tests,
    page objects' logic or assertions.
 5. Run the affected tests 3 times: python -m pytest <tests> --count=3. All must pass.
-6. Push the fix to the PR's branch (in CI) or a qa-test/ branch (laptop).
+6. Push the fix:
+   - If the PR's branch starts with qa-test/, push to that branch.
+   - Otherwise, never push to it: push the fix to a new qa-test/ci-... branch and open a
+     pull request into the PR's branch, so its author can review and merge it.
 7. Product bug or flaky: change nothing. Explain the cause with evidence (error message,
    what the page showed) and suggest the next step.
 8. Report: cause, evidence, files changed (should be framework/locators/ only), test runs.
