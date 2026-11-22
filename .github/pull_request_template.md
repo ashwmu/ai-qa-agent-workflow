@@ -4,6 +4,7 @@
 ## AIO cases
 - Automated:
 - Skipped (with reason):
+- Not automated (with reason):
 - Suggested changes to cases:
 
 ## Review checklist
