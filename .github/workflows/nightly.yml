@@ -5,6 +5,9 @@ on:
   schedule:
     - cron: "30 7 * * *"   # daily at 11:30 PM Pacific (07:30 UTC)
 
+permissions:
+  contents: read
+
 jobs:
   tests:
     runs-on: ubuntu-latest
